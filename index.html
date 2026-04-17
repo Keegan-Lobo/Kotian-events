@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotian Events | Crafting Timeless Celebrations</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --parchment: #F9F8F3;
+            --emerald-dark: #0F2520;
+            --vintage-gold: #C5A86D;
+            --charcoal: #1A1A1A;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Josefin Sans', sans-serif;
+        }
+
+        /* --- GLOBAL RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--parchment);
+            color: var(--charcoal);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+        }
+
+        .subtitle {
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* --- ANIMATION UTILITIES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+        .delay-3 { transition-delay: 0.6s; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            /* Subtle texture overlay */
+            background: linear-gradient(to bottom, rgba(249, 248, 243, 0.9), rgba(249, 248, 243, 1)), 
+                        url('data:image/svg+xml,%3Csvg width="20" height="20" xmlns="http://www.w3.org/2000/svg"%3E%3Ccircle cx="2" cy="2" r="1" fill="%23000" fill-opacity="0.05"/%3E%3C/svg%3E');
+        }
+
+        .hero-logo-box {
+            width: 140px;
+            height: 140px;
+            border: 1px solid var(--charcoal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-logo-box h1 {
+            font-size: 2.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .hero h2 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--charcoal);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* --- LEGACY SECTION (ABOUT) --- */
+        .legacy {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .legacy {
+                flex-direction: row;
+                padding: 8rem 2rem;
+            }
+            .legacy-content, .legacy-image {
+                flex: 1;
+            }
+        }
+
+        .legacy h3 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            color: var(--emerald-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .legacy p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #444;
+        }
+
+        .legacy-image {
+            width: 100%;
+            height: 500px;
+            background-color: var(--emerald-dark);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .legacy-image::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid var(--vintage-gold);
+            pointer-events: none;
+        }
+
+        .legacy-image span {
+            color: var(--vintage-gold);
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            background-color: var(--emerald-dark);
+            color: var(--parchment);
+            padding: 8rem 2rem;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .services-header h3 {
+            color: var(--vintage-gold);
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .services-header .subtitle {
+            color: rgba(249, 248, 243, 0.7);
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            border: 1px solid rgba(197, 168, 109, 0.3);
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: background-color 0.4s ease;
+        }
+
+        .service-card:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .service-icon {
+            color: var(--vintage-gold);
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .service-card h4 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            font-weight: 300;
+            color: rgba(249, 248, 243, 0.8);
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer h3 {
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 500px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--charcoal);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            color: var(--vintage-gold);
+            border-bottom-color: var(--vintage-gold);
+        }
+
+        .footer-bottom {
+            margin-top: 6rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-logo-box reveal">
+            <h1>KE</h1>
+        </div>
+        <h2 class="reveal delay-1">KOTIAN EVENTS</h2>
+        <p class="subtitle reveal delay-2">Crafting Timeless Celebrations</p>
+        
+        <a href="#legacy" class="scroll-indicator reveal delay-3">
+            <span class="subtitle" style="font-size: 0.7rem; margin-bottom: 8px;">Discover</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </a>
+    </header>
+
+    <section id="legacy" class="legacy">
+        <div class="legacy-content reveal">
+            <h3>A Legacy of <br> Elegance</h3>
+            <p>For years, Kotian Events has transformed spaces into living art. From intimate waterfront gatherings to grand heritage celebrations, we believe in the quiet luxury of perfect execution.</p>
+            <p>Every detail—from artisanal gastronomy to bespoke spatial design—is curated with intention, ensuring your moments are not just hosted, but deeply felt.</p>
+        </div>
+        <div class="legacy-image reveal delay-1">
+            <span>Portrait Image Here</span>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="services-header reveal">
+            <h3>Bespoke Services</h3>
+            <p class="subtitle">Tailored to your vision</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m5 10 14 4"/><path d="m5 14 14-4"/></svg>
+                </div>
+                <h4>Weddings & Galas</h4>
+                <p>Timeless floral arrangements, pure vegetarian menus, and flawless execution for your most monumental days.</p>
+            </div>
+
+            <div class="service-card reveal delay-1">
+                <div class="service-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h4>Corporate Soirées</h4>
+                <p>Elevated networking environments, meticulously planned conferences, and high-end institutional catering.</p>
+            </div>
+
+            <div class="service-card reveal delay-2">
+                <div class="service-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg>
+                </div>
+                <h4>Private Gatherings</h4>
+                <p>Yacht parties, exclusive dining experiences, and intimate celebrations with bespoke bartending services.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="reveal">
+            <h3>Begin the Journey</h3>
+            <p>Connect with our Cuisine & Event Consultants to architect your next celebration.</p>
+            <a href="mailto:contact@kotianevents.com" class="cta-button">Request a Consultation</a>
+        </div>
+        
+        <div class="footer-bottom reveal delay-1">
+            <p>POWERED BY SHIVSHAKTI &copy; <script>document.write(new Date().getFullYear())</script></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Intersection Observer to trigger fade-up animations on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Triggers when 15% of the element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Stop observing once animated
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            // Select all elements with the 'reveal' class and observe them
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+            
+            // Immediately trigger animations for elements already in viewport on load (like the Hero section)
+            setTimeout(() => {
+                revealElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight) {
+                        el.classList.add('active');
+                    }
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
