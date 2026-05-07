@@ -84,11 +84,21 @@ h1, h2, h3 {
 }
 
 .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-family: var(--font-head);
     font-size: 1.2rem;
     color: var(--text-main);
     text-decoration: none;
     letter-spacing: 0.1em;
+}
+
+
+.nav-logo {
+    height: 45px; 
+    width: auto;
+    object-fit: contain;
 }
 
 .nav-links {
@@ -147,7 +157,7 @@ h1, h2, h3 {
     overflow: hidden;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 780px) {
     .hero-image-container {
         width: 60%;
     }
@@ -362,4 +372,47 @@ h1, h2, h3 {
     color: var(--text-muted);
     font-size: 0.75rem;
     margin-top: 0.5rem;
+}
+
+/* --- SOCIAL LINKS --- */
+.socials .subtitle {
+    margin-bottom: 0.75rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+}
+
+.social-icon {
+    color: var(--text-muted);
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-flex;
+}
+
+.social-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor; /* Inherits the gold color on hover */
+}
+
+.social-icon:hover {
+    color: var(--gold);
+    transform: translateY(-3px); /* Smooth floating effect */
+}
+
+/* --- DIRECT CONTACT TEXT LINKS --- */
+/* --- META DIRECT LINKS --- */
+.meta-link {
+    display: block;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-bottom: 0.2rem;
+    transition: color 0.3s ease;
+}
+
+.meta-link:hover {
+    color: var(--gold);
 }
