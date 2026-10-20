@@ -113,6 +113,22 @@ document.addEventListener("DOMContentLoaded", () => {
     
     // Set minimum date to 7 days from today
     const dateInput = document.getElementById("event-date");
+        // FIX FOR MOBILE: Force the date picker to open when tapped
+    if (dateInput) {
+      dateInput.addEventListener('click', function() {
+        // showPicker() is the modern way to force the calendar open on mobile
+        if (typeof this.showPicker === 'function') {
+          try {
+            this.showPicker();
+          } catch (e) {
+            // Fallback for browsers that block showPicker()
+            this.focus(); 
+          }
+        } else {
+          this.focus();
+        }
+      });
+    }
     const today = new Date();
     today.setDate(today.getDate() + 7); 
     const yyyy = today.getFullYear();
