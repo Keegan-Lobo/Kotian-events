@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Event | Kotian Events</title>
+    <meta name="description" content="Book your next event with Kotian Events.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <img src="src/logo.jpeg" alt="Kotian Events Logo" class="nav-logo">
+                <span>KOTIAN EVENTS</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html#about">The Vision</a>
+                <a href="index.html#expertise">Expertise</a>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="book.html" class="nav-cta book-btn active">Book / Inquiry</a>
+            </div>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html#about">The Vision</a>
+            <a href="index.html#expertise">Expertise</a>
+            <a href="book.html" class="nav-cta book-btn active">Book / Inquiry</a>
+        </div>
+    </nav>
+
+    <main class="booking-page">
+        <div class="container">
+            <div class="booking-header">
+                <p class="subtitle">Secure Your Date</p>
+                <h1>Book an Event</h1>
+                <p>Fill out the details below and we will get back to you to finalize your consultation.</p>
+            </div>
+
+            <form id="booking-form" class="booking-form">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <!-- Added pattern: only letters and spaces allowed -->
+                    <input type="text" id="name" name="name" required 
+                           pattern="[A-Za-z\s]+" 
+                           title="Please enter letters and spaces only."
+                           placeholder="Enter your Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <!-- Added pattern: optional + followed by 10-15 digits -->
+                    <input type="tel" id="phone" name="phone" required 
+                           pattern="^\+?[0-9]{10,15}$" 
+                           title="Please enter a valid phone number (numbers and optional + at the start)."
+                           placeholder="+91 XXXXX XXXXX">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your Email Address">
+                </div>
+
+                <div class="form-group">
+                    <label for="event-type">Event Type *</label>
+                    <select id="event-type" name="event-type" required>
+                        <option value="" disabled selected>Select an event type</option>
+                        <option value="Birthday">Birthday</option>
+                        <option value="Baby Shower">Baby Shower</option>
+                        <option value="Anniversary">Anniversary</option>
+                        <option value="House Party">House Party</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="event-date">Preferred Date *</label>
+                    <input type="date" id="event-date" name="event-date" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="message">Additional Details</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Tell us about your vision, guest count, or any specific requirements..."></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-btn">Submit Booking Request</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p class="disclaimer">Pricing finalized post-consultation. Powered by ShivShakti.</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
