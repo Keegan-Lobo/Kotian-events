@@ -1,12 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book an Event | Kotian Events</title>
     <meta name="description" content="Book your next event with Kotian Events.">
     
+    <!-- Theme Initialization (Prevents flashing) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } else {
+                document.documentElement.setAttribute('data-theme', systemPrefersDark ? 'dark' : 'light');
+            }
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -28,6 +40,7 @@
             </div>
             
             <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle Theme"></button>
                 <a href="book.html" class="nav-cta book-btn active">Book / Inquiry</a>
             </div>
 
@@ -39,6 +52,7 @@
         <div class="mobile-menu" id="mobile-menu">
             <a href="index.html#about">The Vision</a>
             <a href="index.html#expertise">Expertise</a>
+            <button class="theme-toggle" aria-label="Toggle Theme"></button>
             <a href="book.html" class="nav-cta book-btn active">Book / Inquiry</a>
         </div>
     </nav>
@@ -54,7 +68,6 @@
             <form id="booking-form" class="booking-form">
                 <div class="form-group">
                     <label for="name">Full Name *</label>
-                    <!-- Added pattern: only letters and spaces allowed -->
                     <input type="text" id="name" name="name" required 
                            pattern="[A-Za-z\s]+" 
                            title="Please enter letters and spaces only."
@@ -63,7 +76,6 @@
 
                 <div class="form-group">
                     <label for="phone">Phone Number *</label>
-                    <!-- Added pattern: optional + followed by 10-15 digits -->
                     <input type="tel" id="phone" name="phone" required 
                            pattern="^\+?[0-9]{10,15}$" 
                            title="Please enter a valid phone number (numbers and optional + at the start)."
