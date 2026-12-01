@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // --- 1. RENDER DYNAMIC CONTENT ---
+  // --- 1. RENDER DYNAMIC VISION CONTENT ---
   if (typeof siteData !== 'undefined') {
     const visionText = document.getElementById('vision-text-container');
     if (visionText) {
@@ -18,68 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
           <span>${stat.text}</span>
         </div>
       `).join('');
-    }
-
-    const serviceList = document.getElementById('service-list-container');
-    if (serviceList) {
-      serviceList.innerHTML = siteData.services.map(service => {
-        const imagesHtml = service.imgs.map((imgSrc, index) => `
-          <img src="${imgSrc}" alt="${service.alt}" class="${index === 0 ? 'active' : ''}">
-        `).join('');
-
-        return `
-          <div class="service-row">
-            <div class="service-number">${service.num}</div>
-            <div class="service-details">
-              <h3>${service.title}</h3>
-              <p>${service.desc}</p>
-            </div>
-            <div class="service-image">
-              ${imagesHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const rows = document.querySelectorAll('.service-row');
-      let currentRow = 0;
-      let rowInterval;
-
-      const showRow = (index) => {
-        rows.forEach(row => row.classList.remove('active'));
-        currentRow = (index + rows.length) % rows.length;
-        rows[currentRow].classList.add('active');
-      };
-
-      if (rows.length > 0) {
-        showRow(0);
-        rowInterval = setInterval(() => {
-          showRow(currentRow + 1);
-        }, 5000);
-
-        const prevBtn = document.getElementById('service-prev');
-        const nextBtn = document.getElementById('service-next');
-
-        const resetRowInterval = () => {
-          clearInterval(rowInterval);
-          rowInterval = setInterval(() => {
-            showRow(currentRow + 1);
-          }, 5000);
-        };
-
-        if (prevBtn) {
-          prevBtn.addEventListener('click', () => {
-            showRow(currentRow - 1);
-            resetRowInterval();
-          });
-        }
-        if (nextBtn) {
-          nextBtn.addEventListener('click', () => {
-            showRow(currentRow + 1);
-            resetRowInterval();
-          });
-        }
-      }
     }
   }
 
@@ -110,18 +48,15 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- 4. BOOKING FORM SUBMISSION & VALIDATION ---
   const bookingForm = document.getElementById("booking-form");
   if (bookingForm) {
-    
-    // Set minimum date to 7 days from today
     const dateInput = document.getElementById("event-date");
-        // FIX FOR MOBILE: Force the date picker to open when tapped
+    
+    // Force the date picker to open when tapped on mobile
     if (dateInput) {
       dateInput.addEventListener('click', function() {
-        // showPicker() is the modern way to force the calendar open on mobile
         if (typeof this.showPicker === 'function') {
           try {
             this.showPicker();
           } catch (e) {
-            // Fallback for browsers that block showPicker()
             this.focus(); 
           }
         } else {
@@ -129,19 +64,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     }
+    
+    // Set minimum date to 7 days from today
     const today = new Date();
     today.setDate(today.getDate() + 7); 
     const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, '0');
     const dd = String(today.getDate()).padStart(2, '0');
     const minDateString = `${yyyy}-${mm}-${dd}`;
-    
     dateInput.setAttribute("min", minDateString);
 
     bookingForm.addEventListener("submit", (e) => {
       e.preventDefault();
 
-      // Gather values
       const name = document.getElementById("name").value.trim();
       const phone = document.getElementById("phone").value.trim();
       const email = document.getElementById("email").value.trim();
@@ -149,23 +84,19 @@ document.addEventListener("DOMContentLoaded", () => {
       const eventDate = dateInput.value;
       const message = document.getElementById("message").value.trim();
 
-      // --- JavaScript Validation (Fallback & Better UX) ---
-      
-      // 1. Name Validation: Only letters and spaces
+      // Validation
       const nameRegex = /^[A-Za-z\s]+$/;
       if (!nameRegex.test(name)) {
         alert("Please enter a valid Full Name (letters and spaces only).");
         return;
       }
 
-      // 2. Phone Validation: Optional + followed by 10-15 digits
       const phoneRegex = /^\+?[0-9]{10,15}$/;
       if (!phoneRegex.test(phone)) {
         alert("Please enter a valid Phone Number (numbers and optional + at the start).");
         return;
       }
 
-      // 3. Date Validation: At least 7 days in advance
       const selectedDate = new Date(eventDate);
       const minDate = new Date(minDateString);
       selectedDate.setHours(0,0,0,0);
@@ -176,9 +107,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // --- Construct the WhatsApp Message ---
+      // Construct WhatsApp Message
       const whatsappNumber = typeof CONFIG !== 'undefined' ? CONFIG.WHATSAPP_NUMBER : "919594313345";
-
       let whatsappMessage = `Hello Kotian Events, I would like to book an event.%0A%0A`;
       whatsappMessage += `*Name:* ${name}%0A`;
       whatsappMessage += `*Phone:* ${phone}%0A`;
@@ -188,13 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (message) whatsappMessage += `*Details:* ${message}%0A`;
 
       const encodedMessage = encodeURIComponent(whatsappMessage);
-      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-
-      // Redirect to WhatsApp directly (No blank new tab)
-      window.location.href = whatsappUrl;
-      
-      // Optionally reset the form (though the page will redirect away)
-      // bookingForm.reset();
+      window.location.href = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
     });
   }
 });
